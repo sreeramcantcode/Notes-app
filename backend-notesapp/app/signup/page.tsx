@@ -8,6 +8,7 @@ export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pass , showpass] = useState(false)
+
   async function signUp() {
     const { error } = await supabase.auth.signUp({
       email,
@@ -24,6 +25,8 @@ export default function Signup() {
       password,
     });
 
+    console.log(email)
+
     if (error) alert(error.message);
     else window.location.href = "/dashboard";
   }
@@ -37,6 +40,8 @@ export default function Signup() {
         placeholder="Email"
         onChange={(e) => setEmail(e.target.value)}
       />
+
+      
       <div className="flex  relative">
       <input
         className="border p-2 px-4"
